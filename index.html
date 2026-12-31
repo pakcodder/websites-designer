@@ -3,17 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#03040c">
   <title>PakCodder | Web Development aur Coding</title>
   <meta name="description" content="PakCodder: aap ke liye websites aur software projects banata hai.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
+  <div id="boot" aria-hidden="true"><div class="ring"></div><b>PAKCODDER</b><span>SYSTEM ONLINE...</span></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div id="glow" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="progress"></div>
   <header class="topbar">
     <button id="burger" class="icon-btn" aria-label="Menu" aria-expanded="false">☰</button>
     <a href="#home" class="logo"><b>&lt;/&gt;</b> Pak<span>Codder</span></a>
     <input type="search" id="search" placeholder="Search..." aria-label="Search">
     <div class="actions">
+      <button id="cmdBtn" class="icon-btn" aria-label="Command menu (Ctrl+K)" title="Ctrl+K">⌘</button>
       <button id="theme" class="icon-btn" aria-label="Theme badlein">🌓</button>
       <div id="guest">
         <button class="btn ghost" data-auth="login">Login</button>
@@ -43,7 +54,9 @@
   <main id="home">
     <section class="slider" aria-label="Featured">
       <div id="slides">
-        <div class="slide s1"><h1 id="welcome">PakCodder mein khush aamdeed</h1><p><span id="typed"></span><span class="cursor">|</span></p><a href="#services" class="btn light">Hamari services</a></div>
+        <div class="slide s1"><div class="holo" aria-hidden="true"><div class="orb"></div><i></i><i></i><i></i><em>&lt;/&gt;</em></div>
+          <span class="hud">◉ PAKCODDER // 2050</span>
+          <h1 id="welcome">PakCodder mein khush aamdeed</h1><p><span id="typed"></span><span class="cursor">|</span></p><a href="#services" class="btn light">Hamari services</a></div>
         <div class="slide s2"><h2>Aap ka project, hum banayenge</h2><p>Website se le kar poore web app tak.</p><a href="#content" class="btn light">Projects dekhein</a></div>
         <div class="slide s3"><h2>Apna idea batayein</h2><p>Zaroorat likh kar bhejein.</p><a href="#contact" class="btn light">Project order karein</a></div>
       </div>
@@ -52,9 +65,11 @@
       <div id="dots"></div>
     </section>
 
+    <div class="ticker" aria-hidden="true"><div>WEBSITES ✦ WEB APPS ✦ ONLINE STORES ✦ MOBILE APPS ✦ DASHBOARDS ✦ WEBSITES ✦ WEB APPS ✦ ONLINE STORES ✦ MOBILE APPS ✦ DASHBOARDS ✦ </div></div>
+
     <section class="stats">
-      <div><strong data-count="12">0</strong><span>Project types</span></div>
-      <div><strong data-count="6">0</strong><span>Categories</span></div>
+      <div><strong data-count="308">0</strong><span>Project types</span></div>
+      <div><strong data-count="14">0</strong><span>Categories</span></div>
       <div><strong data-count="6">0</strong><span>Services</span></div>
     </section>
 
@@ -72,7 +87,9 @@
 
     <section id="content">
       <h2 id="heading">All</h2>
+      <div id="chips"></div>
       <div id="grid"></div>
+      <p class="more"><button id="more" class="btn primary">Aur dikhayein</button></p>
       <p id="empty" hidden>Kuch nahi mila.</p>
     </section>
 
@@ -105,7 +122,7 @@
     </section>
 
     <footer><b>PakCodder</b><br>© 2026 PakCodder. All rights reserved.</footer>
-    <button id="toTop" aria-label="Upar jayein"><p class="pera">up</p></button>
+    <button id="toTop" aria-label="Upar jayein">↑</button>
   </main>
 
   <dialog id="authBox">
@@ -167,6 +184,12 @@
     <h2 id="dTitle"></h2>
     <p id="dText"></p>
     <p><a href="#contact" id="order" class="btn primary">Yeh project order karein</a></p>
+  </dialog>
+
+  <dialog id="cmd">
+    <button class="x" aria-label="Band karein">×</button>
+    <input id="cmdInput" placeholder="Command likhein... (category ya section)" aria-label="Command" autocomplete="off">
+    <div id="cmdList"></div>
   </dialog>
 
   <div id="toast" role="status"></div>
