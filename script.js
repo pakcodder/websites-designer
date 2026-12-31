@@ -362,57 +362,6 @@ $('#contactForm').onsubmit = e => {
 // ===== Graphics =====
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Card mouse ke saath 3D mein jhukta hai aur roshni chalti hai
-if (!calm && matchMedia('(hover: hover)').matches) {
-  document.addEventListener('pointermove', e => {
-    const card = e.target.closest('.card, .tiles article');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.style.transform = `perspective(700px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-6px)`;
-    card.style.setProperty('--x', x * 100 + '%');
-    card.style.setProperty('--y', y * 100 + '%');
-  });
-  document.addEventListener('pointerout', e => {
-    const card = e.target.closest('.card, .tiles article');
-    if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
-  });
-}
-
-// Background mein jurte hue nuqte (particles)
-if (!calm) {
-  const canvas = $('#stars'), ctx = canvas.getContext('2d');
-  let dots = [];
-  const size = () => {
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-    dots = Array.from({ length: Math.min(80, innerWidth / 16 | 0) }, () => ({
-      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
-    }));
-  };
-  addEventListener('resize', size);
-  size();
-  (function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#20c99788';
-    dots.forEach((d, i) => {
-      d.x += d.vx; d.y += d.vy;
-      if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
-      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
-      ctx.beginPath(); ctx.arc(d.x, d.y, 2, 0, Math.PI * 2); ctx.fill();
-      for (let k = i + 1; k < dots.length; k++) {
-        const o = dots[k], dist = Math.hypot(d.x - o.x, d.y - o.y);
-        if (dist < 120) {
-          ctx.strokeStyle = `rgba(32,201,151,${(1 - dist / 120) * 0.25})`;
-          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); ctx.stroke();
-        }
-      }
-    });
-    requestAnimationFrame(draw);
-  })();
-}
-
 // Upar scroll progress line
 addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - innerHeight;
@@ -420,12 +369,7 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 // ===== 2050 =====
-setTimeout(() => $('#boot').classList.add('done'), calm ? 0 : 1300);
-
-// Mouse ke peeche neon roshni
-addEventListener('pointermove', e => {
-  $('#glow').style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-}, { passive: true });
+setTimeout(() => $('#boot').classList.add('done'), calm ? 0 : 300);
 
 // Command menu: Ctrl+K
 const cmd = $('#cmd');

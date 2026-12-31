@@ -249,3 +249,17 @@ body.dark .topbar { border-bottom:1px solid #22d3ee88; box-shadow:0 0 22px #22d3
 @media (max-width:460px) { #cmdBtn { display:none; } .logo { font-size:.95rem; } #search { margin:0; } }
 @media (prefers-reduced-motion:reduce) { #boot { display:none; } }
 .more { text-align:center; margin-top:28px; }
+
+/* ===== Tez raftaar: bhari effects band ===== */
+.topbar,#sidebar,.stats div,.tiles article,.steps li,details { backdrop-filter:none; background:var(--card); }
+dialog::backdrop { backdrop-filter:none; }
+.floor { animation:none; }
+.slide,.slide::before,.slide::after,.s1 h1,.orb,.ticker div { animation:none; }
+.orb { filter:none; box-shadow:0 0 30px #22d3ee; }
+.holo i { box-shadow:0 0 8px #22d3ee; }
+.card { animation:none; content-visibility:auto; contain-intrinsic-size:auto 290px; }
+.card::after,.tiles article::after { display:none; }
+.card:hover .art { filter:none; }
+.reveal { opacity:1; transform:none; transition:none; }
+body { transition:none; }
+html { scroll-behavior:auto; }
