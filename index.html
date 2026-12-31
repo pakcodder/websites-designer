@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PakCodder | Web Development aur Coding</title>
+  <meta name="description" content="PakCodder: aap ke liye websites aur software projects banata hai.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <header class="topbar">
+    <button id="burger" class="icon-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    <a href="#home" class="logo"><b>&lt;/&gt;</b> Pak<span>Codder</span></a>
+    <input type="search" id="search" placeholder="Search..." aria-label="Search">
+    <div class="actions">
+      <button id="theme" class="icon-btn" aria-label="Theme badlein">🌓</button>
+      <div id="guest">
+        <button class="btn ghost" data-auth="login">Login</button>
+        <button class="btn primary" data-auth="signup">Sign Up</button>
+      </div>
+      <div id="member" hidden>
+        <button id="avatar" class="avatar" aria-label="Profile kholein" title="Profile"></button>
+        <button id="logout" class="btn ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+    <h3>Menu</h3>
+    <nav class="links">
+      <a href="#home">🏠 Home</a>
+      <a href="#services">🛠️ Services</a>
+      <a href="#about">👥 About</a>
+      <a href="#faq">❓ FAQ</a>
+      <a href="#contact">✉️ Contact</a>
+    </nav>
+    <h3>Project Categories</h3>
+    <nav id="categories"></nav>
+  </aside>
+  <div id="shade"></div>
+
+  <main id="home">
+    <section class="slider" aria-label="Featured">
+      <div id="slides">
+        <div class="slide s1"><h1 id="welcome">PakCodder mein khush aamdeed</h1><p><span id="typed"></span><span class="cursor">|</span></p><a href="#services" class="btn light">Hamari services</a></div>
+        <div class="slide s2"><h2>Aap ka project, hum banayenge</h2><p>Website se le kar poore web app tak.</p><a href="#content" class="btn light">Projects dekhein</a></div>
+        <div class="slide s3"><h2>Apna idea batayein</h2><p>Zaroorat likh kar bhejein.</p><a href="#contact" class="btn light">Project order karein</a></div>
+      </div>
+      <button class="arrow prev" aria-label="Pichla">‹</button>
+      <button class="arrow next" aria-label="Agla">›</button>
+      <div id="dots"></div>
+    </section>
+
+    <section class="stats">
+      <div><strong data-count="12">0</strong><span>Project types</span></div>
+      <div><strong data-count="6">0</strong><span>Categories</span></div>
+      <div><strong data-count="6">0</strong><span>Services</span></div>
+    </section>
+
+    <section id="services" class="block reveal">
+      <h2>Hamari Services</h2>
+      <div class="tiles">
+        <article><i>🌐</i><h3>Website Development</h3><p>Tez aur responsive business websites.</p></article>
+        <article><i>📱</i><h3>Mobile Friendly Design</h3><p>Har screen par saaf aur asaan.</p></article>
+        <article><i>⚛️</i><h3>React Web Apps</h3><p>Jadeed aur interactive applications.</p></article>
+        <article><i>🗄️</i><h3>Backend aur Database</h3><p>Node.js, MongoDB aur APIs.</p></article>
+        <article><i>🎨</i><h3>UI Design</h3><p>Khoobsurat aur samajh aane wale layouts.</p></article>
+        <article><i>🔧</i><h3>Maintenance</h3><p>Ghaltiyan theek karna aur updates.</p></article>
+      </div>
+    </section>
+
+    <section id="content">
+      <h2 id="heading">All</h2>
+      <div id="grid"></div>
+      <p id="empty" hidden>Kuch nahi mila.</p>
+    </section>
+
+    <section id="about" class="block reveal">
+      <h2>PakCodder ke baare mein</h2>
+      <p class="lead">PakCodder aap ki zaroorat ke mutabiq websites aur software projects bana kar deta hai. Hamara maqsad: saaf code aur kaam ka product.</p>
+      <ol class="steps">
+        <li><b>Baat cheet</b>Aap ki zaroorat samajhte hain.</li>
+        <li><b>Design</b>Layout dikha kar manzoori lete hain.</li>
+        <li><b>Coding</b>Website banate aur test karte hain.</li>
+        <li><b>Launch</b>Website online karte hain.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="block reveal">
+      <h2>Aksar pooche jane wale sawal</h2>
+      <details><summary>Project order kaise karein?</summary><p>Contact form mein apni zaroorat likhein. Features, qeemat aur waqt baat kar ke tay hote hain.</p></details>
+      <details><summary>Project banne mein kitna waqt lagta hai?</summary><p>Yeh project ke size par hai. Zaroorat jaan kar waqt bataya jata hai.</p></details>
+      <details><summary>Kya website mobile par chalegi?</summary><p>Ji, har design responsive banaya jata hai.</p></details>
+    </section>
+
+    <section id="contact" class="block reveal">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <input name="n" placeholder="Aap ka naam" required>
+        <input type="email" name="e" placeholder="Email" required>
+        <textarea name="m" rows="5" placeholder="Apne project ke baare mein likhein" required></textarea>
+        <button class="btn primary">Project request bhejein</button>
+      </form>
+    </section>
+
+    <footer><b>PakCodder</b><br>© 2026 PakCodder. All rights reserved.</footer>
+    <button id="toTop" aria-label="Upar jayein"><p class="pera">up</p></button>
+  </main>
+
+  <dialog id="authBox">
+    <button class="x" aria-label="Band karein">×</button>
+    <h2 id="authTitle"></h2>
+    <form id="authForm" novalidate>
+      <input name="name" placeholder="Naam" autocomplete="name">
+      <input name="email" type="email" placeholder="Email" autocomplete="email">
+      <input name="password" type="password" placeholder="Password">
+      <div id="strength"><i></i></div>
+      <input name="confirm" type="password" placeholder="Confirm password">
+      <label class="show"><input type="checkbox" id="showPass"> 👁️ Password dikhayein</label>
+      <p id="authError" role="alert"></p>
+      <button class="btn primary">Submit</button>
+    </form>
+    <p class="switch"><button id="switch" type="button"></button></p>
+  </dialog>
+
+  <dialog id="profile">
+    <button class="x" aria-label="Band karein">×</button>
+    <h2>Meri Profile</h2>
+    <p class="info"><b>Naam:</b> <span id="pName"></span><br><b>Email:</b> <span id="pEmail"></span></p>
+
+    <details>
+      <summary>Email badlein</summary>
+      <form id="emailForm">
+        <input type="email" name="email" placeholder="Nayi email" required autocomplete="email">
+        <input type="password" name="current" placeholder="Maujooda password" required autocomplete="current-password">
+        <button class="btn primary">Email save karein</button>
+      </form>
+    </details>
+
+    <details>
+      <summary>Password badlein</summary>
+      <form id="passForm">
+        <input type="password" name="current" placeholder="Maujooda password" required autocomplete="current-password">
+        <input type="password" name="next" placeholder="Naya password (kam az kam 8)" required minlength="8" autocomplete="new-password">
+        <input type="password" name="confirm" placeholder="Naya password dobara" required autocomplete="new-password">
+        <button class="btn primary">Password save karein</button>
+      </form>
+    </details>
+
+    <details>
+      <summary class="red">Account delete karein</summary>
+      <form id="deleteForm">
+        <p>Delete karne ke baad account wapas nahi aayega.</p>
+        <input type="password" name="current" placeholder="Maujooda password" required autocomplete="current-password">
+        <button class="btn danger">Account delete karein</button>
+      </form>
+    </details>
+
+    <label class="show"><input type="checkbox" id="showProfilePass"> 👁️ Password dikhayein</label>
+    <p id="pError" role="alert"></p>
+  </dialog>
+
+  <dialog id="detail">
+    <button class="x" aria-label="Band karein">×</button>
+    <div id="dArt" class="art"></div>
+    <h2 id="dTitle"></h2>
+    <p id="dText"></p>
+    <p><a href="#contact" id="order" class="btn primary">Yeh project order karein</a></p>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
