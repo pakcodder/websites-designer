@@ -1,0 +1,13 @@
+{
+  "name": "pakcodder-full",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client && node setup.js",
+    "dev": "concurrently -n server,client \"npm start --prefix server\" \"npm run dev --prefix client\"",
+    "render-build": "npm install --prefix server && npm install --include=dev --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
